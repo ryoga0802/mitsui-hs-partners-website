@@ -5,6 +5,17 @@
   const toast = document.querySelector("[data-toast]");
   let toastTimer;
 
+  // Preview links choose a visual without changing the saved default.
+  const businessOptions = document.querySelector('[data-business-options]');
+  if (businessOptions) {
+    const requested = new URLSearchParams(location.search).get('business-visual');
+    const allowed = ['panels', 'diamonds', 'ribbons'];
+    const selected = allowed.includes(requested) ? requested : 'diamonds';
+    businessOptions.querySelectorAll('[data-layout]').forEach(diagram => {
+      diagram.hidden = diagram.dataset.layout !== selected;
+    });
+  }
+
   const setHeaderState = () => header.classList.toggle("scrolled", window.scrollY > 24);
   window.addEventListener("scroll", setHeaderState, { passive: true });
   setHeaderState();
@@ -29,7 +40,8 @@
       menuButton.focus();
     }
   });
-  window.matchMedia("(min-width: 1280px)").addEventListener("change", (event) => {
+  const desktopBreakpoint = document.body.classList.contains('editorial-site') ? 1400 : 1280;
+  window.matchMedia(`(min-width: ${desktopBreakpoint}px)`).addEventListener("change", (event) => {
     if (event.matches) closeMenu();
   });
 
@@ -58,16 +70,20 @@
     const buttons = listing.querySelectorAll("[data-filter]");
     const search = listing.querySelector("[data-search]");
     const year = listing.querySelector("[data-year]");
+    const month = listing.querySelector("[data-month]");
     const items = [...listing.querySelectorAll("[data-item]")];
     const status = listing.querySelector("[data-results]");
     const empty = listing.querySelector("[data-empty]");
-    let category = "all";
+    const requestedCategory = new URLSearchParams(location.search).get('category');
+    let category = [...buttons].some(button => button.dataset.filter === requestedCategory) ? requestedCategory : 'all';
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
     const update = () => {
       const query = (search?.value || "").trim().normalize("NFKC").toLocaleLowerCase("ja");
       let count = 0;
       items.forEach((item) => {
         const matches = (category === "all" || item.dataset.category === category)
           && (!year?.value || item.dataset.year === year.value)
+          && (!month?.value || item.dataset.month === month.value)
           && (!query || item.textContent.normalize("NFKC").toLocaleLowerCase("ja").includes(query));
         item.hidden = !matches;
         if (matches) count++;
@@ -82,6 +98,7 @@
     }));
     search?.addEventListener("input", update);
     year?.addEventListener("change", update);
+    month?.addEventListener("change", update);
     update();
   });
 

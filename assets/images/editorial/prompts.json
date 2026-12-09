@@ -1,0 +1,38 @@
+{
+  "tool": "built-in image_gen",
+  "usage": "AI-generated placeholder photographs. All people, locations, and products are fictional illustrations.",
+  "images": [
+    {
+      "file": "watch-hero.jpg",
+      "prompt": "Use case: product-mockup. Create a premium editorial photograph for the homepage of a Japanese pre-owned watch and lifestyle corporate website. Wide landscape 16:9 composition. One unbranded elegant mechanical dress wristwatch, brushed steel case, warm ivory dial, slim indices, black leather strap, resting on dark charcoal textured fabric and a subtle black stone surface. The watch occupies the RIGHT half, large enough to see fine details, with the LEFT 45 percent clean dark negative space for white website text. Soft directional daylight, nuanced metal reflections, restrained luxury, photographic realism and tactile grain, natural colors. No logos, no readable lettering, no added text, no watermarks, no collage. This is an illustrative sample, not any specific real brand. Render an original photographic scene, not a website mockup."
+    },
+    {
+      "file": "watch-appraisal.jpg",
+      "prompt": "Use case: photorealistic-natural. Original editorial photograph for a Japanese pre-owned watch company, showing a watch appraisal in progress. Wide landscape 3:2 composition. Close view of two anatomically natural cotton-gloved hands carefully inspecting one unbranded stainless mechanical wristwatch with an ivory dial and dark leather strap over a matte dark work mat. A loupe and a neat leather tray nearby, discreet dark timber counter, softly blurred cool gray shop interior behind. Hands and watch centered slightly left, generous surrounding detail suitable for either landscape or vertical editorial crops. Natural soft window lighting, lifelike material textures, calm expertise, premium magazine photography, subtle shadows, no dramatic gold glow. No logos, no readable text, no watermarks. Show a plausible generic scene, not an identifiable person or brand. Not a collage or UI."
+    },
+    {
+      "file": "watch-retail.jpg",
+      "prompt": "Use case: photorealistic-natural. Original editorial photograph of a refined boutique selling pre-owned mechanical watches in Japan. Wide landscape 16:9 composition. A beautifully arranged charcoal and glass display counter with three unbranded steel and leather-strap watches on individual dark stands, one watch in sharp foreground on the right, soft background of pale stone, dark wood, and natural window reflections. At left a neatly closed dark watch box and a subtle paper sleeve suggesting careful preparation for a sale. Clean architectural composition, believable small retail setting, warm natural daylight, sophisticated but understated, realistic materials and restrained color. No people required, no famous brands, no logos or readable signage, no text, no watermarks. A photographic scene not a UI or collage."
+    },
+    {
+      "file": "company-space.jpg",
+      "prompt": "Use case: photorealistic-natural. Original premium corporate editorial photo, wide landscape 16:9. Quiet contemporary Japanese small-company office and consultation space for a watch reuse business. Charcoal timber table, two elegant black chairs, dark shelves, one restrained green branch, diffused daylight entering tall windows at the right. Sophisticated calm architecture, tactile dark oak and pale gray stone, ample natural shadow and architectural negative space, small realistic office not a huge fictional headquarters. No people, no logos, no readable text, no watermark. Dark-toned photographic palette that blends into a black corporate website while retaining natural highlight detail. A plausible illustrative setting, not any actual company location. Not a collage or UI."
+    },
+    {
+      "file": "compliance-detail.jpg",
+      "prompt": "Use case: photorealistic-natural. An original still-life editorial photograph illustrating integrity, careful records, confidentiality and trust for a Japanese watch-reuse corporate compliance page. Portrait 3:4 composition: a charcoal leather document folder closed on a dark oak desk beside a simple metal pen and the edge of an unbranded steel wristwatch on a small black tray; hands not needed. Sliver of natural side light reveals fine grain, restrained shadow, no dramatic theatrical glow. Minimal composition with interesting asymmetry and substantial negative space, refined charcoal, gray and muted walnut palette. No readable document text, no legal seal, no logos, no watermark, no UI. Clearly a generic sample scene."
+    },
+    {
+      "file": "careers-team.jpg",
+      "prompt": "Use case: photorealistic-natural. Original landscape 16:9 editorial recruiting photograph for a Japanese pre-owned watch company, calm understated fashion-magazine aesthetic. Three fictional Japanese adult colleagues, two women and one man in their late twenties to thirties, in tasteful charcoal and navy business-casual clothing, naturally discussing an unbranded watch and a notebook at a dark wood consultation table. Candid collaborative scene, no posed handshake, believable hands, subtle genuine expressions, generous space surrounding the group for editorial crop. Contemporary softly lit dark gray workspace, window daylight, realistic skin tones and fabric textures, gentle shadow, not excessively dark. No logos or readable text, no watermark, no collage or website UI. These are fictional models, not any actual company's staff."
+    },
+    {
+      "file": "president-portrait.jpg",
+      "prompt": "Use case: photorealistic-natural. Original high quality editorial portrait photograph for a SAMPLE corporate leadership-message webpage. Portrait 3:4 composition of one fictional Japanese man around 45 years old, short neat dark hair, wearing a charcoal relaxed suit over a light gray open collar shirt, standing slightly turned with a calm approachable expression. He is NOT a real person or actual company executive. Natural hands at sides or outside frame, waist-up crop, subject slightly right of center. Architectural dark gray office wall, soft daylight from left, tactile realistic skin, understated contemporary Japanese magazine photography, neutral charcoal palette, strong but soft shadows. No logos, no text, no watermark, no UI."
+    },
+    {
+      "file": "journal-desk.jpg",
+      "prompt": "Use case: photorealistic-natural. Original wide 3:2 editorial photograph for a Japanese watch-reuse company staff journal. Intimate quiet workspace: an unbranded vintage steel wristwatch on a charcoal cloth, a small open cream notebook showing only blank pages, a loupe, and the edge of a black coffee cup. Shot from a natural overhead angle, objects arranged organically along the lower-right diagonal, plenty of clean dark desk area toward upper left. Early morning window light, finely rendered leather, metal and paper textures, restrained charcoal, off-white and walnut, calm reflective craftsmanship mood. No readable text, no logos, no branding, no watermark, no collage, no UI."
+    }
+  ]
+}
