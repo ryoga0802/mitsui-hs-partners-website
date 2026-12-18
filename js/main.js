@@ -118,6 +118,20 @@
   const maskedVideos = document.querySelectorAll("[data-masked-video]");
 
   if (maskedVideos.length) {
+    // preload="none" defers video, but browsers fetch posters immediately.
+    // Keep the still available to reduced-motion visitors, too.
+    const posterObserver = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const video = entry.target;
+        video.poster = video.dataset.poster;
+        observer.unobserve(video);
+      }
+    }, { rootMargin: "240px 0px" });
+    maskedVideos.forEach(video => {
+      if (video.dataset.poster) posterObserver.observe(video);
+    });
+
     const visibleVideos = new Set();
     const loopTimers = new Map();
 

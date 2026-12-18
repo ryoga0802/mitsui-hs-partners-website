@@ -48,7 +48,8 @@
 .diagram-link:focus-visible { outline: 2px solid #f1d89b; outline-offset: 3px; }
 .diagram-caption { display: grid; gap: 6px; width: 100%; padding: 8px 3px; background: #0005; text-shadow: 0 1px 7px #000; }
 .diagram-name { font: 500 clamp(14px, 3.8cqw, 22px)/1.3 var(--latin); overflow-wrap: normal; }
-.diagram-service { font: 400 clamp(12px, 2.6cqw, 14px)/1.6 var(--sans); }
+.diagram-service { display: flex; flex-wrap: wrap; justify-content: center; font: 400 clamp(12px, 2.6cqw, 14px)/1.6 var(--sans); }
+.diagram-service span { text-wrap: balance; }
 .business-diagram--panels .diagram-link { width: 28.667%; height: 57.692%; border-radius: 12px; justify-content: end; padding-bottom: 7%; }
 .business-diagram--panels .diagram-link:nth-of-type(1) { top: 23.077%; left: 3%; }
 .business-diagram--panels .diagram-link:nth-of-type(2) { top: 9.615%; left: 35.667%; }

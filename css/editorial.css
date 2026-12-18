@@ -64,7 +64,7 @@
 .editorial-hero > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 68% center; }
 .editorial-hero::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #0006, transparent 70%), linear-gradient(0deg, #0008, transparent 30%); content: ""; }
 .editorial-hero-copy { position: absolute; top: 39%; left: max(7.7%, calc((100% - 1240px) / 2)); max-width: 520px; }
-.hero-brand-line { margin: 0 0 28px; font: 16px var(--sans); letter-spacing: .17em; }
+.hero-brand-line { margin: 0 0 28px; font: 16px var(--display-sans); letter-spacing: .17em; }
 .editorial-hero h1 { margin: 0; font: 500 clamp(32px, 3.7vw, 56px)/1.8 var(--serif); letter-spacing: .14em; }
 .hero-company { margin-top: 32px; color: #d0cfd1; font-size: 14px; letter-spacing: .08em; }
 .hero-bottom { position: absolute; right: 7.7%; bottom: 35px; left: 7.7%; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding-top: 22px; border-top: 1px solid #ffffff35; }

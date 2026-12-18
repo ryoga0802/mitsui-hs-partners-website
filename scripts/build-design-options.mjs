@@ -19,9 +19,9 @@ function diagram(key, prefix, hidden = false) {
   const mask = fs.readFileSync(path.join(root, 'assets/masks', `business-${key}.svg`), 'utf8');
   const outlines = mask.replace(/<svg[^>]*>/, '<svg class="diagram-lines" viewBox="0 0 600 520" aria-hidden="true" focusable="false">').replace('fill="white"', 'fill="none"');
   return `<div class="business-diagram business-diagram--${key}" data-layout="${key}"${hidden ? ' hidden' : ''}>
-    <video class="diagram-motion" muted playsinline preload="none" poster="${prefix}assets/images/hero-abstract-white_54e7b9d8.png" data-masked-video data-playback-rate="0.72" data-loop-delay="1000" aria-hidden="true"><source src="${prefix}assets/背景.mp4" type="video/mp4" /></video>
+    <video class="diagram-motion" muted playsinline preload="none" data-poster="${prefix}assets/images/poster-diagram.webp" data-masked-video data-playback-rate="0.72" data-loop-delay="1000" aria-hidden="true"><source src="${prefix}assets/背景.mp4" type="video/mp4" /></video>
     ${outlines}
-    ${businesses.map(([id, name, service]) => `<a class="diagram-link" href="${prefix}business/#${id}"><span class="diagram-caption"><span class="diagram-name">${name}</span><span class="diagram-service">${service}</span></span></a>`).join('\n    ')}
+    ${businesses.map(([id, name, service]) => `<a class="diagram-link" href="${prefix}business/#${id}"><span class="diagram-caption"><span class="diagram-name">${name}</span><span class="diagram-service"><span>${service.replace('・', '・</span><span>')}</span></span></span></a>`).join('\n    ')}
   </div>`;
 }
 
@@ -53,7 +53,7 @@ export function buildDesignOptions() {
     <a class="skip-link" href="#main">本文へ移動</a>${header}
     <main id="main"><div class="design-review-wrap"><div class="design-review-heading"><div><p class="design-review-kicker">Three ways to connect.</p><h1>3事業の、三つの見せ方。</h1><p class="design-review-intro">形と並べ方を変えた3案です。各案のボタンから、トップページに置いた状態もご覧いただけます。</p></div><a class="design-review-back" href="../index.html#business-visual">トップページに戻る</a></div>
     <div class="design-options-grid">${options.map(option => `<section class="design-option"><div><span class="design-option-label">Option ${option.label}</span><h2>${option.title}</h2><p>${option.description}</p></div>${diagram(option.key, '../')}<a class="design-option-preview" href="../index.html?business-visual=${option.key}#business-visual">${option.label}案をトップで見る</a></section>`).join('')}</div>
-    <section class="design-review-ms"><div><h2>V → MS</h2><p>お知らせ欄の背景も、MとSの形に変更しました。これまでと同じ動画を文字の中に映し、動きのある表現を残しています。</p><a class="text-link" href="../index.html#news">お知らせ欄で確認する</a></div><figure class="news-video-mark"><div><video muted playsinline preload="none" poster="../assets/images/hero-abstract-white_54e7b9d8.png" data-masked-video data-playback-rate="0.72" data-loop-delay="1000" aria-label="MS型の動画グラフィック"><source src="../assets/背景.mp4" type="video/mp4" /></video></div><figcaption>お知らせ欄の新しい背景</figcaption></figure></section></div></main>${footer}<div class="toast" role="status" aria-live="polite" data-toast></div>
+    <section class="design-review-ms"><div><h2>V → MS</h2><p>お知らせ欄の背景も、MとSの形に変更しました。これまでと同じ動画を文字の中に映し、動きのある表現を残しています。</p><a class="text-link" href="../index.html#news">お知らせ欄で確認する</a></div><figure class="news-video-mark"><div><video muted playsinline preload="none" data-poster="../assets/images/poster-diagram.webp" data-masked-video data-playback-rate="0.72" data-loop-delay="1000" aria-label="MS型の動画グラフィック"><source src="../assets/背景.mp4" type="video/mp4" /></video></div><figcaption>お知らせ欄の新しい背景</figcaption></figure></section></div></main>${footer}<div class="toast" role="status" aria-live="polite" data-toast></div>
     </body></html>\n`;
   fs.mkdirSync(path.join(root, 'design-options'), { recursive: true });
   fs.writeFileSync(path.join(root, 'design-options/index.html'), readingHtml(comparison));

@@ -4,7 +4,8 @@
   --gold: #bd9139; --red: #b45047;
   --serif: "Shippori Mincho", "Hiragino Mincho ProN", serif;
   --latin: "EB Garamond", Georgia, serif;
-  --sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+  --sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Yu Gothic", "Meiryo", sans-serif;
+  --display-sans: "Zen Kaku Gothic New", var(--sans);
 }
 
 * { box-sizing: border-box; }

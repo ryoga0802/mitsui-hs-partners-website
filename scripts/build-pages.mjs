@@ -12,7 +12,9 @@ import { readingHtml } from './reading-layout.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const company = '株式会社Mitsui H&amp;S Partners';
-const logo = 'logo-mark_93581173.png';
+const logo = 'logo-mark-144.png';
+// Only the original display treatments still need the Zen Kaku web font.
+const displayWeights = { business: 500, compliance: 500, news: 700, recruit: 700 };
 const pages = [
   { slug: 'business', title: '事業内容', en: 'Our Business', lead: '査定から販売、暮らしのサポートまで。三つの事業を通じて、モノの価値と人の想いを次へつなぎます。', photo: 'biz-trust-vintage_c3da8c25.png' },
   { slug: 'company', title: '会社概要', en: 'Company', lead: '未来の自分のパートナーに。私たちの理念と会社の基本情報をご紹介します。', photo: 'office-interior_f7e0e96c.png' },
@@ -53,13 +55,15 @@ function footer(prefix) {
 }
 const cta = `<section class="page-section"><div class="page-wrap page-cta"><div><h2>Let's connect.</h2><p>事業のご相談や、私たちへのお問い合わせはこちら。</p></div>${outline('../index.html#contact', 'お問い合わせ')}</div></section>`;
 function document(page, body) {
+  const weight = displayWeights[page.slug];
+  const displayFamily = weight ? `&amp;family=Zen+Kaku+Gothic+New:wght@${weight}` : '';
   return readingHtml(`<!doctype html>
 <html lang="ja"><head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="${page.lead}" /><title>${page.title}｜${company}</title>
   <link rel="icon" href="../assets/images/${logo}" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Shippori+Mincho:wght@400;500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Shippori+Mincho:wght@400;500;600${displayFamily}&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/dark.css" /><link rel="stylesheet" href="../css/dark-reference.css" /><link rel="stylesheet" href="../css/pages.css" /><link rel="stylesheet" href="../css/editorial.css" /><link rel="stylesheet" href="../css/page-tones.css" />
   <script src="../js/main.js" defer></script>
 </head><body class="dark-page inner-page editorial-site page-${page.slug}">

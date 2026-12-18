@@ -6,7 +6,7 @@ import { dailyNotes } from './journal-posts.mjs';
 import { readingHtml } from './reading-layout.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const img = (name, alt, eager = false) => `<img src="assets/images/editorial/${name}.jpg" alt="${alt}（AI生成イメージ）" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} />`;
+const img = (name, alt, eager = false) => `<img src="assets/images/editorial/${name}.webp" alt="${alt}（AI生成イメージ）" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} />`;
 const title = (en, jp, href = '', label = '詳しく見る') => `<div class="home-section-head"><div><h2 lang="en"><span>${en[0]}</span>${en.slice(1)}</h2><p>${jp}</p></div>${href ? `<a class="editorial-link" href="${href}">${label}</a>` : ''}</div>`;
 
 export function buildEditorialHome() {

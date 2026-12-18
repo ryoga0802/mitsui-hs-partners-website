@@ -23,9 +23,9 @@
   background-image: linear-gradient(#8faec908 1px, transparent 1px), linear-gradient(90deg, #8faec908 1px, transparent 1px), linear-gradient(180deg, #111b24, #080b0e);
   background-size: 72px 72px, 72px 72px, 100% 100%;
 }
-.page-business .editorial-title .masthead-en { font-family: var(--sans); font-size: clamp(48px, 5.7vw, 82px); font-weight: 500; letter-spacing: -.055em; }
-.page-business .business-feature h2 { font-family: var(--sans); font-weight: 500; letter-spacing: -.035em; }
-.page-business .business-photo-index span { font-family: var(--sans); font-size: 26px; font-weight: 500; letter-spacing: -.035em; }
+.page-business .editorial-title .masthead-en { font-family: var(--display-sans); font-size: clamp(48px, 5.7vw, 82px); font-weight: 500; letter-spacing: -.055em; }
+.page-business .business-feature h2 { font-family: var(--display-sans); font-weight: 500; letter-spacing: -.035em; }
+.page-business .business-photo-index span { font-family: var(--display-sans); font-size: 26px; font-weight: 500; letter-spacing: -.035em; }
 .page-business .business-photo-index small { font-weight: 400; letter-spacing: .03em; }
 .page-business .page-kicker { font-family: Consolas, monospace; font-size: 14px; letter-spacing: .12em; }
 .page-business .service-tags li { border-color: #8eaabd55; border-radius: 0; color: #c4d0d7; background: #a0bed008; }
@@ -49,8 +49,8 @@
 .page-compliance { --tone-accent: #d0d5d8; --tone-copy: #bfc4c8; --tone-line: #c2cbd43b; --photo-grade: grayscale(1) contrast(1.08); background: #0a0c0e; }
 .page-compliance .masthead--compliance { background: linear-gradient(120deg, #171b20, #0a0c0e 68%); }
 .page-compliance .editorial-title .masthead-en { font-family: Arial, var(--sans); font-size: clamp(46px, 6.2vw, 88px); font-weight: 600; letter-spacing: -.06em; color: #f0f1f2; }
-.page-compliance :is(.opening-phrase, .page-heading, .principles h3) { font-family: var(--sans); font-weight: 500; letter-spacing: .025em; }
-.page-compliance .policy-sidebar p { font-family: var(--sans); font-size: 18px; color: #d0d5d8; }
+.page-compliance :is(.opening-phrase, .page-heading, .principles h3) { font-family: var(--display-sans); font-weight: 500; letter-spacing: .025em; }
+.page-compliance .policy-sidebar p { font-family: var(--display-sans); font-size: 18px; color: #d0d5d8; }
 .page-compliance .policy-sidebar a { color: #b9c0c5; }
 .page-compliance .principles li { background: linear-gradient(180deg, #c7d2df05, transparent); }
 .page-compliance .principles p { color: #bfc4c8; }
@@ -63,7 +63,7 @@
 .page-news { --tone-accent: #a9c9cb; --tone-copy: #bfc8c9; --tone-line: #abc1c23b; --photo-grade: grayscale(.78) contrast(1.12); background: #080b0c; }
 .page-news .masthead--news { background: linear-gradient(180deg, #10191a, #080b0c 75%); }
 .page-news .editorial-title .masthead-en { font-family: Arial, var(--sans); font-weight: 700; letter-spacing: -.065em; color: #f0f5f4; }
-.page-news .news-cover h2 { font-family: var(--sans); font-weight: 700; letter-spacing: .02em; }
+.page-news .news-cover h2 { font-family: var(--display-sans); font-weight: 700; letter-spacing: .02em; }
 .page-news .news-cover .eyebrow { font-family: Consolas, monospace; color: #a9c9cb; letter-spacing: .08em; }
 .page-news .news-cover img { outline: 1px solid #a9c9cb45; outline-offset: -1px; }
 .page-news .news-entry time { font-family: Consolas, monospace; font-size: 15px; letter-spacing: .015em; color: #cbd8d8; }
@@ -76,10 +76,10 @@
 /* Careers: a warmer human voice, olive highlights and confident bold lettering. */
 .page-recruit { --tone-accent: #c5c9a0; --tone-copy: #c5c6ba; --tone-line: #bdc18e38; --photo-grade: saturate(.9) sepia(.09); background: #0c0e09; }
 .page-recruit .editorial-title .masthead-en { font-family: Arial, var(--sans); font-weight: 700; letter-spacing: -.055em; }
-.page-recruit .recruit-opening .opening-phrase { font-family: var(--sans); font-weight: 700; letter-spacing: .025em; color: #f4f3e8; text-shadow: 0 2px 22px #0005; }
+.page-recruit .recruit-opening .opening-phrase { font-family: var(--display-sans); font-weight: 700; letter-spacing: .025em; color: #f4f3e8; text-shadow: 0 2px 22px #0005; }
 .page-recruit .recruit-opening::after { background: linear-gradient(0deg, #111506e6, transparent 74%), linear-gradient(90deg, #11150680, transparent 72%); }
 .page-recruit .recruit-opening-foot > p:first-child { font-style: italic; color: #c5c9a0; }
-.page-recruit :is(.page-heading, .steps h3, .job-list h3) { font-family: var(--sans); font-weight: 700; letter-spacing: .015em; }
+.page-recruit :is(.page-heading, .steps h3, .job-list h3) { font-family: var(--display-sans); font-weight: 700; letter-spacing: .015em; }
 .page-recruit .steps li { background: linear-gradient(180deg, #bec68b0b, transparent); }
 .page-recruit .job-list summary small { color: #c5c9a0; }
 .page-recruit .job-list details[open] { background: #c6cb9e08; }

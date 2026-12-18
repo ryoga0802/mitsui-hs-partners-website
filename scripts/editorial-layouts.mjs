@@ -1,19 +1,19 @@
 // Eight page compositions share typography, but intentionally have different openings.
 export const editorialAssets = {
-  'biz-trust-vintage_c3da8c25.png': 'editorial/watch-appraisal.jpg',
-  'biz-retail-lab_537be947.png': 'editorial/watch-retail.jpg',
-  'biz-trust-life_96530969.png': 'editorial/journal-desk.jpg',
-  'office-interior_f7e0e96c.png': 'editorial/company-space.jpg',
-  'hero-corporate_5385ef0b.png': 'editorial/company-space.jpg',
-  'banner-office-white_6230cf07.png': 'editorial/company-space.jpg',
-  'banner-handshake_078c2a92.png': 'editorial/compliance-detail.jpg',
-  'banner-recruit_04a37a58.png': 'editorial/careers-team.jpg',
-  'ceo-portrait_e30aa7bf.png': 'editorial/president-portrait.jpg',
-  'appraisal-desk_8e555556.png': 'editorial/watch-appraisal.jpg',
-  'store-front_d976b37d.png': 'editorial/watch-retail.jpg',
-  'popup-event_f7ad5dfa.png': 'editorial/watch-retail.jpg',
+  'biz-trust-vintage_c3da8c25.png': 'editorial/watch-appraisal.webp',
+  'biz-retail-lab_537be947.png': 'editorial/watch-retail.webp',
+  'biz-trust-life_96530969.png': 'editorial/journal-desk.webp',
+  'office-interior_f7e0e96c.png': 'editorial/company-space.webp',
+  'hero-corporate_5385ef0b.png': 'editorial/company-space.webp',
+  'banner-office-white_6230cf07.png': 'editorial/company-space.webp',
+  'banner-handshake_078c2a92.png': 'editorial/compliance-detail.webp',
+  'banner-recruit_04a37a58.png': 'editorial/careers-team.webp',
+  'ceo-portrait_e30aa7bf.png': 'editorial/president-portrait.webp',
+  'appraisal-desk_8e555556.png': 'editorial/watch-appraisal.webp',
+  'store-front_d976b37d.png': 'editorial/watch-retail.webp',
+  'popup-event_f7ad5dfa.png': 'editorial/watch-retail.webp',
 };
-const src = name => `../assets/images/editorial/${name}.jpg`;
+const src = name => `../assets/images/editorial/${name}.webp`;
 const photo = (name, alt, className = '', eager = false) => `<img class="${className}" src="${src(name)}" alt="${alt}（AI生成イメージ）" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} />`;
 const title = page => `<div class="editorial-title"><p class="masthead-en" lang="en"><span>${page.en[0]}</span>${page.en.slice(1)}</p><h1 id="page-title">${page.title}</h1></div>`;
 const lead = page => `<p class="masthead-lead">${page.lead}</p>`;
@@ -27,7 +27,7 @@ export function editorialMasthead(page) {
       ['trust-vintage', 'watch-appraisal', 'Trust vintage', 'ブランド品・時計買取'],
       ['trust-retail-lab', 'watch-retail', 'Trust Retail Lab', 'リテール研究・EC販売'],
       ['trust-life', 'journal-desk', 'Trust Life', '遺品整理・ライフサポート'],
-    ].map(([id, image, name, jp]) => `<a href="#${id}">${photo(image, jp, '', true)}<span>${name}<small>${jp}</small></span></a>`).join('')}</nav>` + end;
+    ].map(([id, image, name, jp], index) => `<a href="#${id}">${photo(image, jp, '', index === 0)}<span>${name}<small>${jp}</small></span></a>`).join('')}</nav>` + end;
     case 'company': return open + `<div class="company-opening"><div>${title(page)}<p class="opening-phrase">信用を、<br />ともにつくる。</p>${lead(page)}</div><figure>${photo('company-space', '会社の空間', '', true)}<figcaption>Our place, our perspective. / 写真は仮のイメージです。</figcaption></figure></div>` + end;
     case 'compliance': return open + `<div class="compliance-opening"><div>${title(page)}<p class="opening-phrase">誠実さを、<br />すべての判断に。</p>${lead(page)}</div><figure>${photo('compliance-detail', '大切な記録と時計', '', true)}<figcaption>Integrity in every detail.</figcaption></figure></div>` + end;
     case 'news': return open + `<div class="editorial-heading-row news-heading">${title(page)}${lead(page)}</div><a class="news-cover" href="#appraisal-video">${photo('watch-appraisal', '査定の仕事を伝えるお知らせ', '', true)}<div><span class="eyebrow">Featured / サンプル記事</span><h2>時計の価値を、<br />もっと身近に。</h2><p>査定の現場や取り組みをお伝えする<br />最新情報をご覧ください。</p><span class="plain-link-label">お知らせを読む</span></div></a>` + end;
