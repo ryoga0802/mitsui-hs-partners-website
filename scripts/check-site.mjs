@@ -13,6 +13,7 @@ for (const relative of documents) {
   const html = fs.readFileSync(file, 'utf8');
   assert.match(html, /<body class="dark-page/);
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `${relative}: must have one h1`);
+  assert.equal([...html.matchAll(/<link data-body-font\b/g)].length, 1, `${relative}: expected one body font request`);
   assert.doesNotMatch(html, /data-coming-soon|proposal-route-bar|class="light-page"/);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(ids).size, ids.length, `${relative}: duplicate id`);

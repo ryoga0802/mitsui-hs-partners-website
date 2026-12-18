@@ -64,7 +64,7 @@
 .page-news .masthead--news { background: linear-gradient(180deg, #10191a, #080b0c 75%); }
 .page-news .editorial-title .masthead-en { font-family: Arial, var(--sans); font-weight: 700; letter-spacing: -.065em; color: #f0f5f4; }
 .page-news .news-cover h2 { font-family: var(--display-sans); font-weight: 700; letter-spacing: .02em; }
-.page-news .news-cover .eyebrow { font-family: Consolas, monospace; color: #a9c9cb; letter-spacing: .08em; }
+.page-news .news-cover .eyebrow { font-family: Consolas, var(--sans); color: #a9c9cb; letter-spacing: .08em; }
 .page-news .news-cover img { outline: 1px solid #a9c9cb45; outline-offset: -1px; }
 .page-news .news-entry time { font-family: Consolas, monospace; font-size: 15px; letter-spacing: .015em; color: #cbd8d8; }
 .page-news .news-entry h2 { font-weight: 500; color: #e0e7e6; }
@@ -119,7 +119,7 @@
 .page-message .masthead--message { background: radial-gradient(ellipse at 80% 45%, #7c786b16, transparent 65%); }
 .page-message .editorial-title .masthead-en { font-weight: 400; letter-spacing: .01em; color: #e3e0d4; }
 .page-message .opening-phrase { font-weight: 400; color: #e9e5d8; }
-.page-message .message-letter .page-copy { font-family: var(--serif); font-weight: 400; color: #d1ccbf; }
+.page-message .message-letter .page-copy { color: #d1ccbf; }
 .page-message .message-letter .page-kicker { font-style: italic; color: #c7bfa9; }
 .page-message .message-signature { font-family: var(--serif); color: #bbb6a7; }
 .page-message .message-signature strong { color: #e4dcc7; font-weight: 400; }

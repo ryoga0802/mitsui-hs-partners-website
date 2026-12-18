@@ -19,10 +19,22 @@ function readingLines(text) {
   return lines.join('<br class="reading-break" />');
 }
 
+// The pages are static. Request only the glyphs used on this page, not the
+// entire set of Japanese font ranges. Recompute when rebuilding the homepage.
+function withBodyFont(html) {
+  const text = html.slice(html.indexOf('<body')).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+  const glyphs = [...new Set(text.replace(/\s/g, '') + ' 0123456789件を表示')].sort().join('');
+  const query = encodeURIComponent(glyphs);
+  const subset = query.length < 7000 ? `&amp;text=${query}` : '';
+  const link = `<link data-body-font rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300${subset}&amp;display=swap" />`;
+  if (html.includes('<link data-body-font ')) return html.replace(/<link data-body-font [^>]+>/, link);
+  return html.replace(/^( +)<link rel="stylesheet"/m, `$1${link}\n$&`);
+}
+
 export function readingHtml(html) {
   // Only plain copy is formatted. Navigation, metadata, forms and existing art-directed
   // headings/line breaks retain their own markup, and description metadata stays plain.
-  return html.replace(/<p\b([^>]*)>([^<>]*)<\/p>/g, (element, attributes, text) => {
+  return withBodyFont(html).replace(/<p\b([^>]*)>([^<>]*)<\/p>/g, (element, attributes, text) => {
     if (!text.includes('。')) return element;
     if (/class="masthead-lead"/.test(attributes)) {
       return `<p${attributes}>${text.replace(/。(?!$)/g, '。<br class="reading-break" />')}</p>`;

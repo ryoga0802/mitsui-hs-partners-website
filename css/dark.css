@@ -4,7 +4,7 @@
   --gold: #bd9139; --red: #b45047;
   --serif: "Shippori Mincho", "Hiragino Mincho ProN", serif;
   --latin: "EB Garamond", Georgia, serif;
-  --sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Yu Gothic", "Meiryo", sans-serif;
+  --sans: "IBM Plex Sans JP", "Yu Gothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
   --display-sans: "Zen Kaku Gothic New", var(--sans);
 }
 
@@ -149,7 +149,7 @@ img { display: block; max-width: 100%; }
 
 .contact form { max-width: 900px; margin-top: 45px; }
 .contact fieldset { margin: 0 0 35px; padding: 0; border: 0; }
-.contact legend, .contact label { font: 14px var(--serif); letter-spacing: .08em; }
+.contact legend, .contact label { font: 14px var(--sans); letter-spacing: .08em; }
 .contact i { color: var(--red); font-style: normal; }
 .contact fieldset label { display: inline-block; margin: 8px 24px 0 0; font-family: var(--sans); font-size: 13px; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px; }

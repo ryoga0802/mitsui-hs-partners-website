@@ -51,6 +51,10 @@
 .editorial-site .page-copy,
 .editorial-site .entry-body,
 .editorial-site .home-copy { line-height: 2.15; }
+.editorial-site :is(.home-copy, .page-copy, .entry-body, .masthead-lead, .card-summary) {
+  font-weight: 300;
+  letter-spacing: .035em;
+}
 .editorial-site .page-copy,
 .editorial-site .entry-body,
 .editorial-site .masthead-lead { text-align: start; }
