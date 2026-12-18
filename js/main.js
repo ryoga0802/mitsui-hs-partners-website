@@ -134,6 +134,9 @@
 
     const visibleVideos = new Set();
     const loopTimers = new Map();
+    const hero = document.querySelector(".editorial-hero video");
+    const toggle = document.querySelector(".hero-motion-toggle");
+    let heroPaused = false;
 
     const clearLoopTimer = (video) => {
       const timer = loopTimers.get(video);
@@ -142,7 +145,7 @@
     };
 
     const setVideoPlayback = (video, shouldPlay) => {
-      if (!shouldPlay || document.hidden || !motionAllowed) {
+      if (!shouldPlay || document.hidden || !motionAllowed || (video === hero && heroPaused)) {
         clearLoopTimer(video);
         video.pause();
         video.dataset.videoState = "paused";
@@ -156,13 +159,28 @@
       const playAttempt = video.play();
       video.dataset.videoState = "playing";
       if (playAttempt) {
-        playAttempt.catch(() => {
+        playAttempt.catch((error) => {
+          if (error.name === "AbortError") return;
           video.dataset.videoState = "blocked";
+          if (video === hero && toggle) setHeroPaused(true);
         });
       }
     };
 
+    const setHeroPaused = (paused) => {
+      heroPaused = paused;
+      toggle.classList.toggle("is-paused", paused);
+      toggle.setAttribute("aria-label", paused ? "背景動画を再生" : "背景動画を一時停止");
+    };
+
     if (motionAllowed) {
+      if (hero && toggle) {
+        toggle.hidden = false;
+        toggle.addEventListener("click", () => {
+          setHeroPaused(!heroPaused);
+          setVideoPlayback(hero, visibleVideos.has(hero));
+        });
+      }
       const videoObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {

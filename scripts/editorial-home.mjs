@@ -21,7 +21,15 @@ export function buildEditorialHome() {
   const dailyArchive = `<section class="home-daily-notes" id="daily-notes"><div><h3>Daily Notes</h3><p>日々のこと</p><a class="editorial-link" href="blog/?category=daily#journal-articles">過去の記事を見る</a></div><ul>${dailyNotes.slice(0,4).map(post => `<li><a href="blog/#${post.id}"><time datetime="${post.date}">${post.date.replaceAll('-', '.')}</time><span>${post.title}</span></a></li>`).join('')}</ul></section>`;
 
   const main = `<main id="top">
-    <section class="editorial-hero" aria-labelledby="home-title">${img('watch-hero', '黒い布の上に置かれた時計', true)}<div class="editorial-hero-copy"><p class="hero-brand-line">MITSUI H&amp;S PARTNERS</p><h1 id="home-title">未来の自分の<br />パートナーに。</h1><p class="hero-company">株式会社Mitsui H&amp;S Partners</p></div><div class="hero-bottom"><p>モノの価値を、人の想いとともに。</p><a href="#about">私たちについて</a></div></section>
+    <section class="editorial-hero" aria-labelledby="home-title">
+      <video class="hero-background-video" muted playsinline preload="none" poster="assets/images/wave-cover.webp" data-masked-video data-playback-rate="0.72" data-loop-delay="1000" aria-hidden="true">
+        <source src="assets/wave.mp4" type="video/mp4" />
+      </video>
+      <div class="editorial-hero-copy"><p class="hero-brand-line">MITSUI H&amp;S PARTNERS</p><h1 id="home-title">未来の自分の<br />パートナーに。</h1><p class="hero-company">株式会社Mitsui H&amp;S Partners</p></div>
+      <div class="hero-bottom"><p>モノの価値を、人の想いとともに。</p><a href="#about">私たちについて</a>
+        <button type="button" class="hero-motion-toggle" hidden aria-label="背景動画を一時停止"></button>
+      </div>
+    </section>
 
     <section class="home-section home-intro" id="about"><div class="editorial-wrap">${title('About Us', '私たちについて')}<div class="home-intro-grid"><div><h3>価値をつなぐ。<br />信用を積み重ねる。</h3><p class="home-equation">「誠実な査定」×「確かな販路」</p><div class="home-copy"><p>モノの価値を正しく見極め、正しく次の持ち主へつなぐ。リユースという仕事の本質は「信用」だと私たちは考えます。</p><p>一つひとつの取引に向き合う誠実な査定と、国内外に築いた確かな販路。その二つを土台に、お客様とともに歩んでいきます。</p></div><a class="editorial-link" href="company/">会社概要を見る</a></div>${businessVisual}</div></div></section>
 
