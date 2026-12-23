@@ -114,7 +114,14 @@
   window.addEventListener("hashchange", openHashTarget);
   openHashTarget();
 
-  const motionAllowed = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+  if (!("IntersectionObserver" in window)) {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("is-visible"));
+    document.querySelectorAll("[data-poster]").forEach(video => { video.poster = video.dataset.poster; });
+    return;
+  }
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  let motionAllowed = motionPreference.matches;
+  motionPreference.addEventListener("change", e => { motionAllowed = e.matches; });
   const maskedVideos = document.querySelectorAll("[data-masked-video]");
 
   if (maskedVideos.length) {
@@ -134,9 +141,6 @@
 
     const visibleVideos = new Set();
     const loopTimers = new Map();
-    const hero = document.querySelector(".editorial-hero video");
-    const toggle = document.querySelector(".hero-motion-toggle");
-    let heroPaused = false;
 
     const clearLoopTimer = (video) => {
       const timer = loopTimers.get(video);
@@ -145,7 +149,7 @@
     };
 
     const setVideoPlayback = (video, shouldPlay) => {
-      if (!shouldPlay || document.hidden || !motionAllowed || (video === hero && heroPaused)) {
+      if (!shouldPlay || document.hidden || !motionAllowed) {
         clearLoopTimer(video);
         video.pause();
         video.dataset.videoState = "paused";
@@ -162,25 +166,11 @@
         playAttempt.catch((error) => {
           if (error.name === "AbortError") return;
           video.dataset.videoState = "blocked";
-          if (video === hero && toggle) setHeroPaused(true);
         });
       }
-    };
-
-    const setHeroPaused = (paused) => {
-      heroPaused = paused;
-      toggle.classList.toggle("is-paused", paused);
-      toggle.setAttribute("aria-label", paused ? "背景動画を再生" : "背景動画を一時停止");
     };
 
     if (motionAllowed) {
-      if (hero && toggle) {
-        toggle.hidden = false;
-        toggle.addEventListener("click", () => {
-          setHeroPaused(!heroPaused);
-          setVideoPlayback(hero, visibleVideos.has(hero));
-        });
-      }
       const videoObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -212,9 +202,11 @@
         });
         videoObserver.observe(video);
       });
-      document.addEventListener("visibilitychange", () => {
+      const syncPlayback = () => {
         maskedVideos.forEach((video) => setVideoPlayback(video, visibleVideos.has(video)));
-      });
+      };
+      document.addEventListener("visibilitychange", syncPlayback);
+      motionPreference.addEventListener("change", syncPlayback);
     } else {
       maskedVideos.forEach((video) => setVideoPlayback(video, false));
     }
@@ -265,23 +257,97 @@
     counters.forEach(runCounter);
   }
 
-  const reveals = document.querySelectorAll(".reveal");
+  // Each entry plays once. Observe individual items so a long list never has
+  // to fit in the viewport and a filtered-out article can still enter later.
   if (!motionAllowed) {
-    reveals.forEach((element) => element.classList.add("is-visible"));
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("is-visible"));
     return;
   }
 
-  const observer = new IntersectionObserver(
-    (entries, currentObserver) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const delay = Number(entry.target.dataset.delay || 0);
-        window.setTimeout(() => entry.target.classList.add("is-visible"), delay);
-        currentObserver.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.12 },
-  );
+  const observer = new IntersectionObserver((entries, current) => {
+    const groupCounts = new Map();
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      const group = target.matches("summary") ? target.parentElement.parentElement : target.parentElement;
+      if (target.matches("details[open] > summary, :focus-within")) target.classList.add("skip-entry");
+      const index = groupCounts.get(group) || 0;
+      groupCounts.set(group, index + 1);
+      const delay = target.dataset.delay ?? Math.min(index, 3) * 90;
+      target.style.setProperty("--beat", delay + "ms");
+      target.classList.add("is-visible");
+      current.unobserve(target);
+    }
+  }, { rootMargin: "0px 0px -24px" });
 
-  reveals.forEach((element) => observer.observe(element));
+  const enter = (effect, selector) => {
+    document.querySelectorAll(selector).forEach(el => {
+      el.dataset.enter = effect;
+      observer.observe(el);
+    });
+  };
+  enter("title", ".home-section-head > div, .editorial-title");
+  enter("heading", ".page-kicker, .page-cta h2, .home-daily-notes h3");
+  enter("ink", ".business-diagram:not([hidden])");
+  enter("rule", ".article-list li, .company-facts > div, .home-daily-notes li, .foundation-links a, .steps li, .principles li");
+  enter("lift", `
+    .opening-phrase, .news-video-mark, .home-contact-grid form, .message-letter .page-copy > p,
+    .message-signature, .policy-flow > div, .job-list summary, .news-entry summary
+  `);
+  enter("left", `
+    .home-intro-grid > div:first-child, .home-destinations a:first-child, .home-photo-story figure,
+    .business-feature:not(.reverse) > figure, .business-feature.reverse > div
+  `);
+  enter("right", `
+    .home-photo-story > div, .home-destinations a:last-child, .news-cover > div,
+    .business-feature.reverse > figure, .business-feature:not(.reverse) > div
+  `);
+  enter("curtain", `
+    .home-business-card, .business-photo-index > a, .blog-card > summary, .work-card > summary,
+    .company-opening figure, .president-opening figure, .compliance-opening figure,
+    .company-detail-photo img, .news-cover img, .recruit-photo-pair figure, .message-ending-photo img
+  `);
+  enter("journal", ".home-journal-grid > a");
+  enter("zoom", ".home-cases > a");
+
+  // Tab navigation or opening a detail must not replay its reveal on blur.
+  document.addEventListener("focusin", event => {
+    const item = event.target.closest("[data-enter]");
+    if (!item) return;
+    item.classList.add("is-visible", "skip-entry");
+    observer.unobserve(item);
+  });
+
+  // Read only the visible frames, batch writes, and leave document scrolling native.
+  const frames = document.querySelectorAll(".hero-watch, .story-photo, .recruit-opening");
+  if (!frames.length) return;
+  const activeFrames = new Set();
+  let scheduled = false;
+  const paint = () => {
+    scheduled = false;
+    const changes = [];
+    for (const frame of activeFrames) {
+      const { top, height } = frame.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, (innerHeight - top) / (innerHeight + height)));
+      const value = frame.classList.contains("hero-watch")
+        ? 1 + Math.min(1, scrollY / height) * .085
+        : ((progress - .5) * 8).toFixed(2) + "%";
+      changes.push([frame.firstElementChild, value]);
+    }
+    for (const [image, value] of changes) image.style.setProperty("--drift", value);
+  };
+  const schedule = () => {
+    if (!motionAllowed || scheduled || !activeFrames.size) return;
+    scheduled = true;
+    requestAnimationFrame(paint);
+  };
+  const frameObserver = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) activeFrames.add(target);
+      else activeFrames.delete(target);
+    }
+    schedule();
+  });
+  frames.forEach(frame => frameObserver.observe(frame));
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
 })();

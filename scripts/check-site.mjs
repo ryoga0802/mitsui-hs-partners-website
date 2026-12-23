@@ -45,6 +45,14 @@ for (const mask of ['ms', 'business-panels', 'business-diamonds', 'business-ribb
   assert.match(svg, /<svg\b/);
   assert.match(svg, /viewBox="0 0 \d+ \d+"/);
 }
+const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const hero = home.match(/<section class="editorial-hero"[\s\S]*?<\/section>/)?.[0] ?? '';
+assert.match(hero, /<img [^>]+watch-hero\.webp[^>]+fetchpriority="high"/, 'Prioritize the opening photograph');
+assert.doesNotMatch(hero, /<video|hero-motion-toggle/, 'The opening should not download or control a video');
+for (const [, attrs] of home.matchAll(/<video\b([^>]*)>/g)) {
+  assert.match(attrs, /preload="none"/, 'Do not preload below-the-fold video');
+  assert.match(attrs, /data-masked-video/);
+}
 const review = fs.readFileSync(path.join(root, 'design-options/index.html'), 'utf8');
 for (const option of ['panels', 'diamonds', 'ribbons']) {
   assert(review.includes(`business-visual=${option}#business-visual`), `Missing preview link: ${option}`);
